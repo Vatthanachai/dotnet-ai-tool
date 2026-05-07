@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain — 1 open: meaning of "MTP" in feature description
+- [x] No [NEEDS CLARIFICATION] markers remain — resolved in plan.md as Option C (database-only, no MTP/MCP transport layer)
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)

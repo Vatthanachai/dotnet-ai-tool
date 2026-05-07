@@ -1,2 +1,10 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Aiyara.Cli/Aiyara.Cli.csproj" />
+    <Project Path="src/Aiyara.Database/Aiyara.Database.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Aiyara.Cli.Tests/Aiyara.Cli.Tests.csproj" />
+    <Project Path="tests/Aiyara.Database.Tests/Aiyara.Database.Tests.csproj" />
+  </Folder>
 </Solution>

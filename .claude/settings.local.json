@@ -6,7 +6,12 @@
       "PowerShell(.specify/extensions/git/scripts/powershell/create-new-feature.ps1 -Json -ShortName \"mcp-vector-db-extension\" \"Add MCP or Vector database support to extend tool capabilities\")",
       "PowerShell(.specify/extensions/git/scripts/powershell/create-new-feature.ps1 -Json -ShortName \"multi-db-integration\" \"Support MTP and multi-database connectivity SQL Server SQLite PostgreSQL MongoDB Neo4j\")",
       "PowerShell(.specify/scripts/powershell/setup-plan.ps1 -Json)",
-      "PowerShell(.specify/scripts/powershell/setup-tasks.ps1 -Json)"
+      "PowerShell(.specify/scripts/powershell/setup-tasks.ps1 -Json)",
+      "PowerShell(.specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)",
+      "Bash(rtk ls *)",
+      "PowerShell(dotnet test *)",
+      "PowerShell(.specify/extensions/git/scripts/powershell/auto-commit.ps1 after_implement)",
+      "Bash(rtk git *)"
     ]
   }
 }

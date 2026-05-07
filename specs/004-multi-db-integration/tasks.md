@@ -41,10 +41,10 @@ tests/Aiyara.Cli.Tests/
 
 **Purpose**: New project scaffolding — must complete before any library or test code is written.
 
-- [ ] T001 Create `src/Aiyara.Database/` class library project targeting net10.0 and register in Aiyara.slnx
-- [ ] T002 Create `tests/Aiyara.Database.Tests/` xUnit project targeting net10.0 and register in Aiyara.slnx
-- [ ] T003 [P] Add NuGet package references to src/Aiyara.Database/Aiyara.Database.csproj: Microsoft.Data.SqlClient, Npgsql, Microsoft.Data.Sqlite, MongoDB.Driver, Neo4j.Driver
-- [ ] T004 [P] Configure 90% minimum line+branch coverage threshold in tests/Aiyara.Database.Tests/Aiyara.Database.Tests.csproj using coverlet
+- [x] T001 Create `src/Aiyara.Database/` class library project targeting net10.0 and register in Aiyara.slnx
+- [x] T002 Create `tests/Aiyara.Database.Tests/` xUnit project targeting net10.0 and register in Aiyara.slnx
+- [x] T003 [P] Add NuGet package references to src/Aiyara.Database/Aiyara.Database.csproj: Microsoft.Data.SqlClient, Npgsql, Microsoft.Data.Sqlite, MongoDB.Driver, Neo4j.Driver
+- [x] T004 [P] Configure 90% minimum line+branch coverage threshold in tests/Aiyara.Database.Tests/Aiyara.Database.Tests.csproj using coverlet
 
 ---
 
@@ -54,15 +54,15 @@ tests/Aiyara.Cli.Tests/
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T005 [P] Create enum types — `DatabaseType`, `SchemaEntityKind`, `RelationshipKind`, `QueryOperationType`, `ConsentStatus` — in src/Aiyara.Database/DatabaseEnums.cs
-- [ ] T006 [P] Define `ICredentialProtector` interface (Protect/Unprotect) in src/Aiyara.Database/Connections/ICredentialProtector.cs
-- [ ] T007 [P] Define `IConnectionStore` interface (SaveAsync, FindAsync, ListAsync, RemoveAsync) in src/Aiyara.Database/Connections/IConnectionStore.cs
-- [ ] T008 [P] Define `ISchemaInspector` interface (InspectFullAsync, InspectEntityAsync) in src/Aiyara.Database/Schema/ISchemaInspector.cs
-- [ ] T009 [P] Define `IQueryExecutor` interface (ExecuteReadAsync, ExecuteWriteAsync) in src/Aiyara.Database/Execution/IQueryExecutor.cs
-- [ ] T010 [P] Write failing unit tests for `AesGcmCredentialProtector` — Protect/Unprotect roundtrip, key derivation per platform — in tests/Aiyara.Database.Tests/unit/CredentialProtectorTests.cs
-- [ ] T011 Implement `AesGcmCredentialProtector` (AES-256-GCM; DPAPI wrapping on Windows, HKDF-SHA256 on Linux/macOS) in src/Aiyara.Database/Connections/AesGcmCredentialProtector.cs — confirm T010 tests pass
-- [ ] T012 [P] Write failing unit tests for `DatabaseDriverRegistry` — resolves correct driver instance for each `DatabaseType`, throws on unknown type — in tests/Aiyara.Database.Tests/unit/DatabaseDriverRegistryTests.cs
-- [ ] T013 Implement `DatabaseDriverRegistry` in src/Aiyara.Database/Drivers/DatabaseDriverRegistry.cs — confirm T012 tests pass
+- [x] T005 [P] Create enum types — `DatabaseType`, `SchemaEntityKind`, `RelationshipKind`, `QueryOperationType`, `ConsentStatus` — in src/Aiyara.Database/DatabaseEnums.cs
+- [x] T006 [P] Define `ICredentialProtector` interface (Protect/Unprotect) in src/Aiyara.Database/Connections/ICredentialProtector.cs
+- [x] T007 [P] Define `IConnectionStore` interface (SaveAsync, FindAsync, ListAsync, RemoveAsync) in src/Aiyara.Database/Connections/IConnectionStore.cs
+- [x] T008 [P] Define `ISchemaInspector` interface (InspectFullAsync, InspectEntityAsync) in src/Aiyara.Database/Schema/ISchemaInspector.cs
+- [x] T009 [P] Define `IQueryExecutor` interface (ExecuteReadAsync, ExecuteWriteAsync) in src/Aiyara.Database/Execution/IQueryExecutor.cs
+- [x] T010 [P] Write failing unit tests for `AesGcmCredentialProtector` — Protect/Unprotect roundtrip, key derivation per platform — in tests/Aiyara.Database.Tests/unit/CredentialProtectorTests.cs
+- [x] T011 Implement `AesGcmCredentialProtector` (AES-256-GCM; DPAPI wrapping on Windows, HKDF-SHA256 on Linux/macOS) in src/Aiyara.Database/Connections/AesGcmCredentialProtector.cs — confirm T010 tests pass
+- [x] T012 [P] Write failing unit tests for `DatabaseDriverRegistry` — resolves correct driver instance for each `DatabaseType`, throws on unknown type — in tests/Aiyara.Database.Tests/unit/DatabaseDriverRegistryTests.cs
+- [x] T013 Implement `DatabaseDriverRegistry` in src/Aiyara.Database/Drivers/DatabaseDriverRegistry.cs — confirm T012 tests pass
 
 **Checkpoint**: Foundation ready — all interfaces defined, credential protection tested, driver registry working. User story work can now begin.
 
@@ -76,21 +76,21 @@ tests/Aiyara.Cli.Tests/
 
 ### Tests for User Story 1 ⚠️ Write these FIRST — verify they FAIL before implementing
 
-- [ ] T014 [P] [US1] Write failing unit tests for `DatabaseConnection` model — name validation (alphanumeric+hyphens, ≤64 chars), required fields — in tests/Aiyara.Database.Tests/unit/DatabaseConnectionTests.cs
-- [ ] T015 [P] [US1] Write failing unit tests for `FileConnectionStore` — Save/Find/List/Remove CRUD, encrypted-at-rest verification, duplicate-name rejection — in tests/Aiyara.Database.Tests/unit/FileConnectionStoreTests.cs
-- [ ] T016 [P] [US1] Write failing CLI contract tests for `aiyara db register` — success path, invalid name, duplicate name, unreachable DB, --json output, no credential leakage — in tests/Aiyara.Cli.Tests/DbRegisterCommandTests.cs
-- [ ] T017 [P] [US1] Write failing CLI contract tests for `aiyara db list` — human and --json output, reachability status, enabled/disabled label, no credential exposure — in tests/Aiyara.Cli.Tests/DbListCommandTests.cs
-- [ ] T018 [P] [US1] Write failing CLI contract tests for `aiyara db remove` — interactive confirmation prompt, --yes bypass, cache cleared, not-found error — in tests/Aiyara.Cli.Tests/DbRemoveCommandTests.cs
-- [ ] T019 [P] [US1] Write failing CLI contract tests for `aiyara db enable` / `aiyara db disable` — toggle status, idempotent, not-found error — in tests/Aiyara.Cli.Tests/DbEnableDisableCommandTests.cs
+- [x] T014 [P] [US1] Write failing unit tests for `DatabaseConnection` model — name validation (alphanumeric+hyphens, ≤64 chars), required fields — in tests/Aiyara.Database.Tests/unit/DatabaseConnectionTests.cs
+- [x] T015 [P] [US1] Write failing unit tests for `FileConnectionStore` — Save/Find/List/Remove CRUD, encrypted-at-rest verification, duplicate-name rejection — in tests/Aiyara.Database.Tests/unit/FileConnectionStoreTests.cs
+- [x] T016 [P] [US1] Write failing CLI contract tests for `aiyara db register` — success path, invalid name, duplicate name, unreachable DB, --json output, no credential leakage — in tests/Aiyara.Cli.Tests/DbRegisterCommandTests.cs
+- [x] T017 [P] [US1] Write failing CLI contract tests for `aiyara db list` — human and --json output, reachability status, enabled/disabled label, no credential exposure — in tests/Aiyara.Cli.Tests/DbListCommandTests.cs
+- [x] T018 [P] [US1] Write failing CLI contract tests for `aiyara db remove` — interactive confirmation prompt, --yes bypass, cache cleared, not-found error — in tests/Aiyara.Cli.Tests/DbRemoveCommandTests.cs
+- [x] T019 [P] [US1] Write failing CLI contract tests for `aiyara db enable` / `aiyara db disable` — toggle status, idempotent, not-found error — in tests/Aiyara.Cli.Tests/DbEnableDisableCommandTests.cs
 
 ### Implementation for User Story 1
 
-- [ ] T020 [P] [US1] Create `DatabaseConnection` record with validation logic in src/Aiyara.Database/Connections/DatabaseConnection.cs — confirm T014 passes
-- [ ] T021 [US1] Implement `FileConnectionStore` with AES-encrypted JSON persistence to `~/.aiyara/connections.enc` in src/Aiyara.Database/Connections/FileConnectionStore.cs — confirm T015 passes
-- [ ] T022 [US1] Implement `aiyara db register` subcommand (validate → connect → encrypt → persist) in src/Aiyara.Cli/Commands/Db/RegisterCommand.cs — confirm T016 passes
-- [ ] T023 [US1] Implement `aiyara db list` subcommand (load all → ping each → render table) in src/Aiyara.Cli/Commands/Db/ListCommand.cs — confirm T017 passes
-- [ ] T024 [US1] Implement `aiyara db remove` subcommand (interactive confirm / --yes, remove + cache clear) in src/Aiyara.Cli/Commands/Db/RemoveCommand.cs — confirm T018 passes
-- [ ] T025 [US1] Implement `aiyara db enable` and `aiyara db disable` subcommands in src/Aiyara.Cli/Commands/Db/EnableDisableCommand.cs — confirm T019 passes
+- [x] T020 [P] [US1] Create `DatabaseConnection` record with validation logic in src/Aiyara.Database/Connections/DatabaseConnection.cs — confirm T014 passes
+- [x] T021 [US1] Implement `FileConnectionStore` with AES-encrypted JSON persistence to `~/.aiyara/connections.enc` in src/Aiyara.Database/Connections/FileConnectionStore.cs — confirm T015 passes
+- [x] T022 [US1] Implement `aiyara db register` subcommand (validate → connect → encrypt → persist) in src/Aiyara.Cli/Commands/Db/RegisterCommand.cs — confirm T016 passes
+- [x] T023 [US1] Implement `aiyara db list` subcommand (load all → ping each → render table) in src/Aiyara.Cli/Commands/Db/ListCommand.cs — confirm T017 passes
+- [x] T024 [US1] Implement `aiyara db remove` subcommand (interactive confirm / --yes, remove + cache clear) in src/Aiyara.Cli/Commands/Db/RemoveCommand.cs — confirm T018 passes
+- [x] T025 [US1] Implement `aiyara db enable` and `aiyara db disable` subcommands in src/Aiyara.Cli/Commands/Db/EnableDisableCommand.cs — confirm T019 passes
 
 **Checkpoint**: User Story 1 fully functional and independently testable. Connection management works end-to-end.
 
@@ -104,22 +104,22 @@ tests/Aiyara.Cli.Tests/
 
 ### Tests for User Story 2 ⚠️ Write these FIRST — verify they FAIL before implementing
 
-- [ ] T026 [P] [US2] Write failing unit tests for `SchemaCache` — get/set/partial-flag/invalidate by name/invalidate-all — in tests/Aiyara.Database.Tests/unit/SchemaCacheTests.cs
-- [ ] T027 [P] [US2] Write failing integration tests for `SqlServerDriver.InspectFullAsync` + `InspectEntityAsync` — requires live SQL Server (Docker) — in tests/Aiyara.Database.Tests/integration/SqlServerSchemaTests.cs
-- [ ] T028 [P] [US2] Write failing integration tests for `PostgresDriver` schema introspection — requires live PostgreSQL — in tests/Aiyara.Database.Tests/integration/PostgresSchemaTests.cs
-- [ ] T029 [P] [US2] Write failing integration tests for `SqliteDriver` schema introspection — uses in-process SQLite file — in tests/Aiyara.Database.Tests/integration/SqliteSchemaTests.cs
-- [ ] T030 [P] [US2] Write failing integration tests for `MongoDbDriver` schema introspection — requires live MongoDB — in tests/Aiyara.Database.Tests/integration/MongoDbSchemaTests.cs
-- [ ] T031 [P] [US2] Write failing integration tests for `Neo4jDriver` schema introspection — requires live Neo4j — in tests/Aiyara.Database.Tests/integration/Neo4jSchemaTests.cs
+- [x] T026 [P] [US2] Write failing unit tests for `SchemaCache` — get/set/partial-flag/invalidate by name/invalidate-all — in tests/Aiyara.Database.Tests/unit/SchemaCacheTests.cs
+- [x] T027 [P] [US2] Write failing integration tests for `SqlServerDriver.InspectFullAsync` + `InspectEntityAsync` — requires live SQL Server (Docker) — in tests/Aiyara.Database.Tests/integration/SqlServerSchemaTests.cs
+- [x] T028 [P] [US2] Write failing integration tests for `PostgresDriver` schema introspection — requires live PostgreSQL — in tests/Aiyara.Database.Tests/integration/PostgresSchemaTests.cs
+- [x] T029 [P] [US2] Write failing integration tests for `SqliteDriver` schema introspection — uses in-process SQLite file — in tests/Aiyara.Database.Tests/integration/SqliteSchemaTests.cs
+- [x] T030 [P] [US2] Write failing integration tests for `MongoDbDriver` schema introspection — requires live MongoDB — in tests/Aiyara.Database.Tests/integration/MongoDbSchemaTests.cs
+- [x] T031 [P] [US2] Write failing integration tests for `Neo4jDriver` schema introspection — requires live Neo4j — in tests/Aiyara.Database.Tests/integration/Neo4jSchemaTests.cs
 - [ ] T032 [P] [US2] Write failing CLI contract tests for `aiyara db describe` — full schema, --entity filter, --invalidate-cache, --json output — in tests/Aiyara.Cli.Tests/DbDescribeCommandTests.cs
 - [ ] T033 [P] [US2] Write failing CLI contract tests for `aiyara db cache invalidate` — single connection and --all — in tests/Aiyara.Cli.Tests/DbCacheCommandTests.cs
 
 ### Implementation for User Story 2
 
-- [ ] T034 [P] [US2] Create schema model types — `SchemaSnapshot`, `SchemaEntity`, `SchemaField`, `SchemaRelationship`, `SchemaIndex` — in src/Aiyara.Database/Schema/ (one file per type)
-- [ ] T035 [US2] Implement `SchemaCache` (in-memory dictionary, lazy partial loading, explicit invalidation) in src/Aiyara.Database/Schema/SchemaCache.cs — confirm T026 passes
+- [x] T034 [P] [US2] Create schema model types — `SchemaSnapshot`, `SchemaEntity`, `SchemaField`, `SchemaRelationship`, `SchemaIndex` — in src/Aiyara.Database/Schema/ (one file per type)
+- [x] T035 [US2] Implement `SchemaCache` (in-memory dictionary, lazy partial loading, explicit invalidation) in src/Aiyara.Database/Schema/SchemaCache.cs — confirm T026 passes
 - [ ] T036 [P] [US2] Implement `SqlServerDriver.InspectFullAsync` / `InspectEntityAsync` using INFORMATION_SCHEMA + sys.* catalog in src/Aiyara.Database/Drivers/SqlServerDriver.cs — confirm T027 passes
 - [ ] T037 [P] [US2] Implement `PostgresDriver.InspectFullAsync` / `InspectEntityAsync` using information_schema + pg_catalog in src/Aiyara.Database/Drivers/PostgresDriver.cs — confirm T028 passes
-- [ ] T038 [P] [US2] Implement `SqliteDriver.InspectFullAsync` / `InspectEntityAsync` using PRAGMA table_info + sqlite_master in src/Aiyara.Database/Drivers/SqliteDriver.cs — confirm T029 passes
+- [x] T038 [P] [US2] Implement `SqliteDriver.InspectFullAsync` / `InspectEntityAsync` using PRAGMA table_info + sqlite_master in src/Aiyara.Database/Drivers/SqliteDriver.cs — confirm T029 passes
 - [ ] T039 [P] [US2] Implement `MongoDbDriver.InspectFullAsync` / `InspectEntityAsync` using ListCollections + $jsonSchema in src/Aiyara.Database/Drivers/MongoDbDriver.cs — confirm T030 passes
 - [ ] T040 [P] [US2] Implement `Neo4jDriver.InspectFullAsync` / `InspectEntityAsync` using db.schema.visualization + db.labels + db.relationshipTypes in src/Aiyara.Database/Drivers/Neo4jDriver.cs — confirm T031 passes
 - [ ] T041 [US2] Implement `SchemaContextBuilder` (schema snapshot → Ollama prompt context string, includes dialect label) in src/Aiyara.Database/Schema/SchemaContextBuilder.cs
@@ -138,21 +138,21 @@ tests/Aiyara.Cli.Tests/
 
 ### Tests for User Story 3 ⚠️ Write these FIRST — verify they FAIL before implementing
 
-- [ ] T044 [P] [US3] Create `QueryExecutionRequest` and `PagedQueryResult` model types in src/Aiyara.Database/Execution/QueryExecutionRequest.cs and PagedQueryResult.cs
-- [ ] T045 [P] [US3] Write failing unit tests for `ConsentGate` — read prompt with y/N, write prompt requires "execute" phrase, non-interactive auto-deny, --yes flag for read-only — in tests/Aiyara.Database.Tests/unit/ConsentGateTests.cs
+- [x] T044 [P] [US3] Create `QueryExecutionRequest` and `PagedQueryResult` model types in src/Aiyara.Database/Execution/QueryExecutionRequest.cs and PagedQueryResult.cs
+- [x] T045 [P] [US3] Write failing unit tests for `ConsentGate` — read prompt with y/N, write prompt requires "execute" phrase, non-interactive auto-deny, --yes flag for read-only — in tests/Aiyara.Database.Tests/unit/ConsentGateTests.cs
 - [ ] T046 [P] [US3] Write failing integration tests for `SqlServerDriver` read + write execution + paging in tests/Aiyara.Database.Tests/integration/SqlServerQueryTests.cs
 - [ ] T047 [P] [US3] Write failing integration tests for `PostgresDriver` read + write execution + paging in tests/Aiyara.Database.Tests/integration/PostgresQueryTests.cs
-- [ ] T048 [P] [US3] Write failing integration tests for `SqliteDriver` read + write execution + paging in tests/Aiyara.Database.Tests/integration/SqliteQueryTests.cs
+- [x] T048 [P] [US3] Write failing integration tests for `SqliteDriver` read + write execution + paging in tests/Aiyara.Database.Tests/integration/SqliteQueryTests.cs
 - [ ] T049 [P] [US3] Write failing integration tests for `MongoDbDriver` read + write execution + paging in tests/Aiyara.Database.Tests/integration/MongoDbQueryTests.cs
 - [ ] T050 [P] [US3] Write failing integration tests for `Neo4jDriver` read + write (Cypher write) execution + paging in tests/Aiyara.Database.Tests/integration/Neo4jQueryTests.cs
 - [ ] T051 [P] [US3] Write failing CLI contract tests for `aiyara db query` — generate-only (no --execute), --execute read, --execute write, --no-execute override, non-interactive auto-deny, --json results — in tests/Aiyara.Cli.Tests/DbQueryCommandTests.cs
 
 ### Implementation for User Story 3
 
-- [ ] T052 [US3] Implement `ConsentGate` (interactive y/N for reads; "execute" phrase for writes; `Console.IsInputRedirected` → auto-deny) in src/Aiyara.Database/Execution/ConsentGate.cs — confirm T045 passes
+- [x] T052 [US3] Implement `ConsentGate` (interactive y/N for reads; "execute" phrase for writes; `Console.IsInputRedirected` → auto-deny) in src/Aiyara.Database/Execution/ConsentGate.cs — confirm T045 passes
 - [ ] T053 [P] [US3] Implement `SqlServerDriver.ExecuteReadAsync` / `ExecuteWriteAsync` with paging in src/Aiyara.Database/Drivers/SqlServerDriver.cs — confirm T046 passes
 - [ ] T054 [P] [US3] Implement `PostgresDriver.ExecuteReadAsync` / `ExecuteWriteAsync` with paging in src/Aiyara.Database/Drivers/PostgresDriver.cs — confirm T047 passes
-- [ ] T055 [P] [US3] Implement `SqliteDriver.ExecuteReadAsync` / `ExecuteWriteAsync` with paging in src/Aiyara.Database/Drivers/SqliteDriver.cs — confirm T048 passes
+- [x] T055 [P] [US3] Implement `SqliteDriver.ExecuteReadAsync` / `ExecuteWriteAsync` with paging in src/Aiyara.Database/Drivers/SqliteDriver.cs — confirm T048 passes
 - [ ] T056 [P] [US3] Implement `MongoDbDriver.ExecuteReadAsync` / `ExecuteWriteAsync` with paging in src/Aiyara.Database/Drivers/MongoDbDriver.cs — confirm T049 passes
 - [ ] T057 [P] [US3] Implement `Neo4jDriver.ExecuteReadAsync` / `ExecuteWriteAsync` with paging in src/Aiyara.Database/Drivers/Neo4jDriver.cs — confirm T050 passes
 - [ ] T058 [US3] Implement `aiyara db query` subcommand (natural language → schema context → Ollama → statement → ConsentGate → execute → render) in src/Aiyara.Cli/Commands/Db/QueryCommand.cs — confirm T051 passes
