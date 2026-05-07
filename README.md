@@ -65,6 +65,20 @@ aiyara db query mydb "recent orders" --no-execute
 aiyara db query mydb "recent orders" --execute --json
 ```
 
+## JSON output format
+
+All `aiyara db` commands support `--json`. The response envelope is always:
+
+```json
+{
+  "success": true,
+  "message": "2 connection(s) found.",
+  "data": [ ... ]
+}
+```
+
+`data` is `null` for commands that don't return a payload (remove, enable, disable, cache). Connection objects in JSON output never include the encrypted credential bytes.
+
 ## Safety
 
 | Action | Consent required |
@@ -102,7 +116,7 @@ The correct query language is selected automatically from the registered databas
 # Build
 dotnet build
 
-# Unit tests (no live DB needed) — 92 tests
+# Unit tests (no live DB needed) — 97 tests
 dotnet test --filter "Category!=Integration"
 
 # SQLite integration tests (embedded, no Docker) — 5 tests
@@ -128,4 +142,4 @@ See [CLAUDE.md](CLAUDE.md) for architecture decisions, coding conventions, and T
 | 001 | Core Ollama assistant — code gen, TDD, code review | Planned |
 | 002 | Model selection + consent-gated web search | Planned |
 | 003 | MCP server integration + vector knowledge base | Planned |
-| 004 | Multi-database integration | **65 / 67 tasks complete** — pending CLI arg parser (T063) and Docker integration test run (T065–T066) |
+| 004 | Multi-database integration | **66 / 67 tasks complete** — pending Docker integration test run (T065–T066) |

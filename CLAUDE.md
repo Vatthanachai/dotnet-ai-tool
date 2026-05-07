@@ -38,6 +38,7 @@ src/Aiyara.Database/
 src/Aiyara.Cli/
   Commands/Db/   — RegisterCommand, ListCommand, RemoveCommand, EnableDisableCommand,
                    DescribeCommand, CacheCommand, QueryCommand
+  Output/        — CommandResultFormatter (JSON + human rendering, DatabaseConnectionJsonConverter)
 ```
 
 ## Commands
@@ -87,7 +88,8 @@ dotnet add tests/<Name>.Tests reference src/<Name>
 - **Drivers**: each implements both `ISchemaInspector` and `IQueryExecutor` in a single file
 - **Schema context**: `SchemaContextBuilder` converts a `SchemaSnapshot` into an Ollama prompt context string; `QueryLanguageSelector` injects the correct dialect label (T-SQL / PostgreSQL SQL / SQLite SQL / MQL / Cypher) per `DatabaseType`
 - **Test doubles**: `InMemoryConnectionStore` in `Aiyara.Cli.Tests` — all CLI contract tests use it; no live DB needed for CLI tests
-- **Coverage**: 90% gate is enforced in `Aiyara.Database.Tests.csproj`. Current unit-only coverage is ~32% because the four Docker-dependent drivers need integration tests to reach the threshold. Run `dotnet test --filter "Category=Integration"` with live DB env vars to raise coverage above 90%.
+- **JSON output**: `CommandResultFormatter.FormatJson(result)` produces `{ "success": bool, "message": string, "data": any }` in camelCase. `DatabaseConnectionJsonConverter` strips `EncryptedConnectionString` from all JSON output. Wire with `CommandResultFormatter.WriteToConsole(result, args.Contains("--json"))` in each subcommand.
+- **Coverage**: 90% gate enforced in `Aiyara.Database.Tests.csproj`. Unit-only coverage is ~32% — the four Docker-dependent drivers (SqlServer, Postgres, MongoDB, Neo4j) bring it above 90% when integration tests run. Current unit test count: **97**.
 
 ## C# Coding Conventions
 
