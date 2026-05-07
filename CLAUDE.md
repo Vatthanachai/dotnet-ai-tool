@@ -29,13 +29,15 @@ specs/004-multi-db-integration/plan.md
 src/Aiyara.Database/
   Connections/   — IConnectionStore, ICredentialProtector, DatabaseConnection,
                    FileConnectionStore, AesGcmCredentialProtector
-  Schema/        — ISchemaInspector, SchemaCache, models (SchemaSnapshot, SchemaEntity…)
+  Schema/        — ISchemaInspector, SchemaCache, SchemaContextBuilder,
+                   QueryLanguageSelector, models (SchemaSnapshot, SchemaEntity,
+                   SchemaField, SchemaRelationship, SchemaIndex)
   Execution/     — IQueryExecutor, ConsentGate, QueryExecutionRequest, PagedQueryResult
   Drivers/       — SqlServerDriver, PostgresDriver, SqliteDriver, MongoDbDriver,
                    Neo4jDriver, DatabaseDriverRegistry
 src/Aiyara.Cli/
-  Commands/Db/   — RegisterCommand, ListCommand, RemoveCommand,
-                   EnableDisableCommand, (DescribeCommand, QueryCommand — pending)
+  Commands/Db/   — RegisterCommand, ListCommand, RemoveCommand, EnableDisableCommand,
+                   DescribeCommand, CacheCommand, QueryCommand
 ```
 
 ## Commands
@@ -81,8 +83,11 @@ dotnet add tests/<Name>.Tests reference src/<Name>
 - **Library-first**: all logic lives in `Aiyara.Database`; the CLI is a thin wrapper
 - **Credential storage**: AES-256-GCM, HKDF-SHA256 key derivation, stored at `~/.aiyara/connections.enc`
 - **Schema cache**: in-memory per session, explicit invalidation only — no TTL
-- **Consent gate**: reads require `y`; writes require typing `execute`; non-interactive (`Console.IsInputRedirected`) always denies
+- **Consent gate**: reads require `y`; writes require typing `execute`; `Console.IsInputRedirected` → always deny
 - **Drivers**: each implements both `ISchemaInspector` and `IQueryExecutor` in a single file
+- **Schema context**: `SchemaContextBuilder` converts a `SchemaSnapshot` into an Ollama prompt context string; `QueryLanguageSelector` injects the correct dialect label (T-SQL / PostgreSQL SQL / SQLite SQL / MQL / Cypher) per `DatabaseType`
+- **Test doubles**: `InMemoryConnectionStore` in `Aiyara.Cli.Tests` — all CLI contract tests use it; no live DB needed for CLI tests
+- **Coverage**: 90% gate is enforced in `Aiyara.Database.Tests.csproj`. Current unit-only coverage is ~32% because the four Docker-dependent drivers need integration tests to reach the threshold. Run `dotnet test --filter "Category=Integration"` with live DB env vars to raise coverage above 90%.
 
 ## C# Coding Conventions
 

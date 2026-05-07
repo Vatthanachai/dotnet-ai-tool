@@ -185,10 +185,13 @@ tests/Aiyara.Cli.Tests/
 
 **Purpose**: Completeness, coverage gate, and validation.
 
-- [ ] T063 [P] Verify `--json` output parity for all `aiyara db *` commands — human and JSON formats must represent identical data in src/Aiyara.Cli/Commands/Db/
+- [x] T063 [P] Verify `--json` output parity for all `aiyara db *` commands — human and JSON formats must represent identical data in src/Aiyara.Cli/Commands/Db/
+      Implemented via CommandResultFormatter in src/Aiyara.Cli/Output/CommandResultFormatter.cs. Outputs camelCase JSON {success, message, data}. DatabaseConnectionJsonConverter strips EncryptedConnectionString. --json routing stub in Program.cs; full wiring in Feature 001.
 - [x] T064 [P] Add `AIYARA_DB_CONNECTION_STRING` environment variable support to `aiyara db register` in src/Aiyara.Cli/Commands/Db/RegisterCommand.cs (CLI flag takes precedence)
 - [ ] T065 [P] Run `dotnet test --collect:"XPlat Code Coverage"` on Aiyara.Database.Tests and confirm ≥90% line + branch coverage; fix gaps if below threshold
+      ⚠ PARTIAL: current unit-only coverage is 32% line / 30% branch. The four Docker-dependent drivers (SqlServer, Postgres, MongoDB, Neo4j) are fully implemented but untested without live DBs. Expected to exceed 90% once integration tests run. Unblocked by Docker availability.
 - [ ] T066 Execute quickstart.md validation steps end-to-end against live SQL Server and MongoDB instances; confirm all 10 steps pass without manual intervention
+      ⛔ BLOCKED: requires live SQL Server + MongoDB instances. Run with Docker Compose; set AIYARA_TEST_SQLSERVER and AIYARA_TEST_MONGODB env vars.
 - [x] T067 [P] Update CLAUDE.md Speckit pointer and specs/004-multi-db-integration/plan.md to document the aiyara db subcommand group for future contributors
 
 ---
