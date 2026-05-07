@@ -8,10 +8,19 @@ public sealed class RegisterCommand(
     ICredentialProtector protector,
     string name,
     DatabaseType dbType,
-    string connectionString)
+    string? connectionString)
 {
     public async Task<CommandResult> RunAsync(CancellationToken ct = default)
     {
+        // CLI flag takes precedence; fall back to env var
+        string? resolvedConnectionString = connectionString
+            ?? Environment.GetEnvironmentVariable("AIYARA_DB_CONNECTION_STRING");
+
+        if (string.IsNullOrWhiteSpace(resolvedConnectionString))
+        {
+            return CommandResult.Fail("A connection string is required. Pass --connection-string or set AIYARA_DB_CONNECTION_STRING.");
+        }
+
         try
         {
             DatabaseConnection.ValidateName(name);
@@ -27,7 +36,7 @@ public sealed class RegisterCommand(
             return CommandResult.Fail($"A connection named \"{name}\" already exists. Use remove first.");
         }
 
-        byte[] encrypted = protector.Protect(connectionString);
+        byte[] encrypted = protector.Protect(resolvedConnectionString);
         DatabaseConnection connection = new()
         {
             Name = name,

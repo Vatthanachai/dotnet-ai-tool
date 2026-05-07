@@ -11,7 +11,8 @@
       "Bash(rtk ls *)",
       "PowerShell(dotnet test *)",
       "PowerShell(.specify/extensions/git/scripts/powershell/auto-commit.ps1 after_implement)",
-      "Bash(rtk git *)"
+      "Bash(rtk git *)",
+      "Bash(rtk find *)"
     ]
   }
 }
