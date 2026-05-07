@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(.specify/extensions/git/scripts/powershell/create-new-feature.ps1 -Json -ShortName \"ollama-dev-assistant\" \"พัฒนา .NET Tool เรียกใช้งาน Ollama เป็น Senior Developer ผู้ช่วย รองรับการพัฒนาหลายประเภท Code First TDD 90% coverage\")",
+      "PowerShell(.specify/extensions/git/scripts/powershell/create-new-feature.ps1 -Json -ShortName \"model-selection-web-search\" \"User can select model and search internet with consent\")",
+      "PowerShell(.specify/extensions/git/scripts/powershell/create-new-feature.ps1 -Json -ShortName \"mcp-vector-db-extension\" \"Add MCP or Vector database support to extend tool capabilities\")",
+      "PowerShell(.specify/extensions/git/scripts/powershell/create-new-feature.ps1 -Json -ShortName \"multi-db-integration\" \"Support MTP and multi-database connectivity SQL Server SQLite PostgreSQL MongoDB Neo4j\")",
+      "PowerShell(.specify/scripts/powershell/setup-plan.ps1 -Json)",
+      "PowerShell(.specify/scripts/powershell/setup-tasks.ps1 -Json)"
+    ]
+  }
+}
